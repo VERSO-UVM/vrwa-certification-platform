@@ -216,9 +216,9 @@ export const courseRouter = router({
           courseId: z.string(),
         }),
       )
-      .query(async ({ input }) => {
+      .query(async ({ ctx, input }) => {
         const course = await courseFindFirst(input.courseId);
-        console.log("okkk START DATE", course?.startDate, new Date());
+        ctx.log.info("okkk START DATE", course?.startDate, new Date());
         return course;
       }),
   }),

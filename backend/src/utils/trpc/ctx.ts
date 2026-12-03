@@ -14,7 +14,8 @@ export async function createContext({ req, res }: CreateFastifyContextOptions) {
   });
   const account = sessionUser?.user;
   const session = sessionUser?.session;
+  const log = req.log;
 
-  return { req, res, db, account, session };
+  return { req, res, db, account, session, log };
 }
 export type Context = Awaited<ReturnType<typeof createContext>>;

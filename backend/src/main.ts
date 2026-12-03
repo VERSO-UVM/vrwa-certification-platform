@@ -13,7 +13,11 @@ import { appRouter } from "~/routers";
 import { TRUSTED_ORIGINS } from "./constants";
 import { stripeWebhook } from "./utils/stripe";
 const app = Fastify({
-  logger: true,
+  logger: {
+    transport: {
+      target: "pino-pretty",
+    },
+  },
   routerOptions: {
     // This needs to be high so tRPC batch requests aren't rejected
     // See https://trpc.io/docs/server/adapters/fastify
@@ -40,7 +44,7 @@ app.register(fastifyTRPCPlugin, {
     createContext,
     onError({ path, error }) {
       // report to error monitoring
-      console.error(`Error in tRPC handler on path '${path}':`, error);
+      app.log.error(`Error in tRPC handler on path '${path}':`, error);
     },
   } satisfies FastifyTRPCPluginOptions<AppRouter>["trpcOptions"],
 });
@@ -73,7 +77,7 @@ app.route({
       response.headers.forEach((value, key) => reply.header(key, value));
       return reply.send(response.body ? await response.text() : null);
     } catch (error) {
-      app.log.error("Authentication Error: " + error);
+      request.log.error("Authentication Error: " + error);
       return reply.status(500).send({
         error: "Internal authentication error",
         code: "AUTH_FAILURE",

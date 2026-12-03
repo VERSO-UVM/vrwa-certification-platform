@@ -37,6 +37,7 @@
     "nestjs-zod": "^5.1.1",
     "nodemailer": "^10.3.1",
     "pg": "^8.18.0",
+    "pino-pretty": "^13.2.0",
     "pure-rand": "^8.4.2",
     "react": "catalog:",
     "stripe": "^23.1.0",

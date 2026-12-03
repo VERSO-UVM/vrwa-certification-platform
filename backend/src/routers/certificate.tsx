@@ -106,7 +106,7 @@ export const certificateRouter = router({
           ),
         }),
       )
-      .mutation(async ({ input }) => {
+      .mutation(async ({ ctx, input }) => {
         const transporter = nodemailer.createTransport({
           host: process.env.SMTP_HOST,
           port: process.env.SMTP_PORT,
@@ -120,9 +120,9 @@ export const certificateRouter = router({
         const profileIds = input.reservations.map((item) => item.profileId);
 
         try {
-          console.log("Profile Ids: %s", profileIds);
+          ctx.log.info("Profile Ids: %s", profileIds);
         } catch (err) {
-          console.error("ERROR: %s", err);
+          ctx.log.error("ERROR: %s", err);
         }
 
         const profiles = await Promise.all(
@@ -157,7 +157,7 @@ export const certificateRouter = router({
           }),
         );
 
-        console.log(`Sent ${batch.length} emails`);
+        ctx.log.info(`Sent ${batch.length} emails`);
       }),
   },
 
