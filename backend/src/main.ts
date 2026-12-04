@@ -42,9 +42,9 @@ app.register(fastifyTRPCPlugin, {
   trpcOptions: {
     router: appRouter,
     createContext,
-    onError({ path, error }) {
+    onError({ req, path, error }) {
       // report to error monitoring
-      app.log.error(`Error in tRPC handler on path '${path}':`, error);
+      req.log.error(`Error in tRPC handler on path '${path}':`, error);
     },
   } satisfies FastifyTRPCPluginOptions<AppRouter>["trpcOptions"],
 });
