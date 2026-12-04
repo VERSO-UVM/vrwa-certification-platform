@@ -218,7 +218,6 @@ export const courseRouter = router({
       )
       .query(async ({ input }) => {
         const course = await courseFindFirst(input.courseId);
-        console.log("okkk START DATE", course?.startDate, new Date());
         return course;
       }),
   }),
